@@ -11,8 +11,38 @@ permissions:
   pull-requests: read
 
 jobs:
+  # Dependabot always capitalises its subject ("build: Bump ruff ...") and has no
+  # setting for it, so its titles are lowercased here. No code from the pull
+  # request is checked out, and the title is passed as data, never as script.
+  dependabot:
+    name: Lowercase Dependabot title
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    outputs:
+      renamed: ${{ steps.rename.outputs.renamed }}
+    steps:
+      - id: rename
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TITLE: ${{ github.event.pull_request.title }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          new=$(printf '%s' "$TITLE" | sed -E 's/^([a-z]+(\([^)]*\))?!?: )([A-Z])/\1\l\3/')
+          if [ "$new" != "$TITLE" ]; then
+            gh pr edit "$NUMBER" --repo "$REPO" --title "$new"
+            echo "renamed=true" >> "$GITHUB_OUTPUT"
+          fi
+
   conventional:
     name: Conventional Commits
+    needs: dependabot
+    # Runs when the dependabot job is skipped (any other author). After a rename
+    # it's skipped: edits made with GITHUB_TOKEN start no new run, and the new
+    # title is the old one with a lowercase subject.
+    if: ${{ !failure() && !cancelled() && needs.dependabot.outputs.renamed != 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: amannn/action-semantic-pull-request@v6
