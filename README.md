@@ -9,7 +9,7 @@ among the game's own cars.
 
 [![CI](https://github.com/bennymxckz/paddock/actions/workflows/ci.yml/badge.svg)](https://github.com/bennymxckz/paddock/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/bennymxckz/paddock?include_prereleases&sort=semver)](https://github.com/bennymxckz/paddock/releases)
-[![BeamNG.drive](https://img.shields.io/badge/BeamNG.drive-0.40-orange)](https://www.beamng.com/)
+[![BeamNG.drive](https://img.shields.io/badge/BeamNG.drive-0.41-orange)](https://www.beamng.com/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 > [!NOTE]
@@ -48,7 +48,7 @@ To uninstall, remove the zip or disable Paddock in the in-game mod manager.
 
 | Paddock | BeamNG.drive |
 |---|---|
-| 0.1.x | 0.40 |
+| 0.1.x | 0.40, 0.41 |
 
 Paddock supports the current game version. After each game update it's checked
 again, and this table is updated.

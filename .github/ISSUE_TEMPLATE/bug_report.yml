@@ -30,7 +30,7 @@ body:
     attributes:
       label: BeamNG.drive version
       description: Shown in the main menu's bottom corner.
-      placeholder: "0.40.5"
+      placeholder: "0.41.0"
     validations:
       required: true
   - type: textarea
