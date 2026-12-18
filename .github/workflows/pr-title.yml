@@ -3,8 +3,11 @@ name: PR title
 # Pull requests are squash-merged and the PR title becomes the commit message
 # on main, so it must follow Conventional Commits.
 
+# pull_request, not pull_request_target: GitHub blocks pull_request_target on
+# public repositories by default. The check only reads the title, which the
+# read-only token of a fork's pull request is enough for.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, reopened, synchronize]
 
 permissions:
@@ -14,6 +17,8 @@ jobs:
   # Dependabot always capitalises its subject ("build: Bump ruff ...") and has no
   # setting for it, so its titles are lowercased here. No code from the pull
   # request is checked out, and the title is passed as data, never as script.
+  # Dependabot's branches are in this repository, so its runs can be given
+  # write access to pull requests below.
   dependabot:
     name: Lowercase Dependabot title
     if: github.event.pull_request.user.login == 'dependabot[bot]'
